@@ -221,10 +221,10 @@ index a006524..df89b00 100644
          ]),
 diff --git a/denitube-source-files.txt b/denitube-source-files.txt
 new file mode 100644
-index 0000000..9667153
+index 0000000..af21e91
 --- /dev/null
 +++ b/denitube-source-files.txt
-@@ -0,0 +1,4497 @@
+@@ -0,0 +1,4499 @@
 +.coderabbit.yaml
 +.editorconfig
 +.gitattributes
@@ -3258,6 +3258,7 @@ index 0000000..9667153
 +src/renderer/helpers/player/videoZoom.js
 +src/renderer/helpers/player/volume-storage.js
 +src/renderer/helpers/player/volumeBoost.js
++src/renderer/helpers/player/webAudioPlayback.js
 +src/renderer/helpers/player/webmProjection.js
 +src/renderer/helpers/player/yatteePlayback.js
 +src/renderer/helpers/player/youtubeCaptionLanguages.js
@@ -4636,6 +4637,7 @@ index 0000000..9667153
 +tests/unit/watch-stats-repair.test.mjs
 +tests/unit/watch-stats-reset.test.mjs
 +tests/unit/watch-video-prefetch.test.mjs
++tests/unit/web-audio-playback.test.mjs
 +tests/unit/web-local-api.test.mjs
 +tests/unit/webm-projection.test.mjs
 +tests/unit/window-button-layout.test.mjs
@@ -5032,6 +5034,50 @@ index 8a832d8..14e0411 100644
  const landingPage = computed(() => '/' + store.getters.getLandingPage)
  
  const headerLogoTitle = computed(() => {
+diff --git a/src/renderer/components/WatchVideoInfo/WatchVideoInfo.vue b/src/renderer/components/WatchVideoInfo/WatchVideoInfo.vue
+index 168d96a..ba1f4de 100644
+--- a/src/renderer/components/WatchVideoInfo/WatchVideoInfo.vue
++++ b/src/renderer/components/WatchVideoInfo/WatchVideoInfo.vue
+@@ -336,6 +336,15 @@
+             theme="base-no-default"
+             @click="handleExternalPlayer"
+           />
++          <FtIconButton
++            v-if="inToolbar('audioMode')"
++            :title="toolbarActions.audioMode.label"
++            :icon="['fas', 'headphones']"
++            :class="{ toolbarActive: activeFormat === 'audio' }"
++            :aria-pressed="activeFormat === 'audio'"
++            theme="base-no-default"
++            @click="toolbarActions.audioMode.run()"
++          />
+           <FtIconButton
+             v-if="inToolbar('formats')"
+             :title="toolbarActions.formats.label"
+@@ -762,6 +771,14 @@ const toolbarActions = computed(() => ({
+     icon: ['fas', 'external-player'],
+     run: handleExternalPlayer
+   },
++  audioMode: {
++    visible: !process.env.IS_CAPACITOR && !USING_ELECTRON && !props.isUpcoming &&
++      props.audioAvailable && !props.localFilePlayback && (props.activeFormat !== 'audio' || props.dashAvailable),
++    label: props.activeFormat === 'audio' ? t('Change Format.Use Dash Formats') : t('Change Format.Use Audio Formats'),
++    icon: ['fas', 'headphones'],
++    active: props.activeFormat === 'audio',
++    run: () => changeFormat(props.activeFormat === 'audio' ? 'dash' : 'audio')
++  },
+   formats: {
+     visible: !props.isUpcoming && (!props.offline || props.localPlaybackDownloads.length > 0),
+     label: t('Change Format.Change Media Formats'),
+@@ -778,7 +795,7 @@ const toolbarActions = computed(() => ({
+ }))
+ 
+ // The order in which actions move to the More menu
+-const OVERFLOW_ORDER = ['saveThumbnail', 'metadataHistory', 'saveProgress', 'externalPlayer', 'formats', 'sponsorBlock', 'transcript', 'liveChat', 'quickBookmark']
++const OVERFLOW_ORDER = ['saveThumbnail', 'metadataHistory', 'saveProgress', 'externalPlayer', 'formats', 'sponsorBlock', 'transcript', 'liveChat', 'quickBookmark', 'audioMode']
+ 
+ function saveThumbnail() {
+   // Saves a chosen video frame as shown. Placeholders get the best thumbnail instead.
 diff --git a/src/renderer/components/WatchVideoPlaylist/WatchVideoPlaylist.vue b/src/renderer/components/WatchVideoPlaylist/WatchVideoPlaylist.vue
 index e8f4184..bb32ad7 100644
 --- a/src/renderer/components/WatchVideoPlaylist/WatchVideoPlaylist.vue
@@ -5200,6 +5246,78 @@ index 0f5fa93..3536457 100644
  /**
   * Returns true when `fetch` rejected with a browser transport/CORS TypeError
   * (such as "Failed to fetch", "NetworkError when attempting to fetch resource.",
+diff --git a/src/renderer/helpers/player/webAudioPlayback.js b/src/renderer/helpers/player/webAudioPlayback.js
+new file mode 100644
+index 0000000..a10d04c
+--- /dev/null
++++ b/src/renderer/helpers/player/webAudioPlayback.js
+@@ -0,0 +1,66 @@
++/**
++ * A single, browser-decodable AAC file can play with the browser's native
++ * media pipeline, instead of depending on JavaScript to append DASH segments
++ * while an installed web app is hidden. Keep the normal manifest as a fallback.
++ */
++export function selectWebAudioSource(formats, instanceUrl, proxyUrl, canPlayType) {
++  const mimeType = 'audio/mp4'
++  if (!Array.isArray(formats) || !canPlayType('audio/mp4; codecs="mp4a.40.2"')) return null
++
++  const audioFormats = formats.filter(format => /^audio\//i.test(format.type ?? ''))
++  // Do not replace a manifest offering different languages or dubbed tracks.
++  const trackIds = new Set(audioFormats.map(format => format.audioTrackId ?? format.audioTrack?.id ?? ''))
++  // Invidious often puts language and role in the stream URL rather than in
++  // the format object. Leave those choices to the existing DASH track picker.
++  const trackTags = new Set()
++  for (const format of audioFormats) {
++    try {
++      const tags = new URL(format.url).searchParams.get('xtags')?.split(':') ?? []
++      const language = tags.find(tag => tag.startsWith('lang=')) ?? ''
++      const role = tags.find(tag => tag.startsWith('acont=')) ?? ''
++      if (role && role !== 'acont=original') return null
++      trackTags.add(language)
++    } catch {
++      // A malformed format is excluded from the candidates below.
++    }
++  }
++  if (trackIds.size > 1 || trackTags.size > 1 ||
++    audioFormats.some(format => format.audioTrack?.audioIsDefault === false)) return null
++
++  try {
++    const instance = new URL(instanceUrl)
++    if (instance.protocol !== 'https:') return null
++
++    const candidates = audioFormats.filter(format =>
++      /^audio\/mp4\s*;\s*codecs="mp4a\.40\.2"\s*$/i.test(format.type))
++      .sort((a, b) => (Number(b.bitrate) || 0) - (Number(a.bitrate) || 0))
++
++    for (const format of candidates) {
++      try {
++        const url = new URL(format.url)
++        if (url.protocol !== 'https:' || url.username || url.password ||
++          (url.origin !== instance.origin && !url.hostname.endsWith('.googlevideo.com'))) continue
++        const proxied = new URL(proxyUrl(url.toString()))
++        if (proxied.origin !== instance.origin || proxied.username || proxied.password) continue
++        return { url: proxied.toString(), mimeType }
++      } catch {
++        // A malformed stream must not prevent the original DASH path.
++      }
++    }
++  } catch {
++    // The default manifest still handles invalid or unsupported instances.
++  }
++  return null
++}
++
++/** Ask browsers with the Audio Session API for normal media playback focus. */
++export function syncWebAudioSession(navigator, playbackState) {
++  try {
++    const session = navigator?.audioSession
++    if (!session) return
++    const type = playbackState === 'playing' || playbackState === 'paused' ? 'playback' : 'auto'
++    if (session.type !== type) session.type = type
++  } catch {
++    // Experimental APIs may reject assignments on unsupported browsers.
++  }
++}
 diff --git a/src/renderer/startup/register-service-worker.js b/src/renderer/startup/register-service-worker.js
 index fec894c..30e422e 100644
 --- a/src/renderer/startup/register-service-worker.js
@@ -5212,6 +5330,28 @@ index fec894c..30e422e 100644
 +  navigator.serviceWorker.register(`pwabuilder-sw.js?v=${document.currentScript.dataset.version}`, { scope: './', updateViaCache: 'none' })
      .catch(error => console.warn('Service worker registration failed:', error))
  }
+diff --git a/src/renderer/tabs/TabMediaCoordinator.js b/src/renderer/tabs/TabMediaCoordinator.js
+index 900ccbf..876a874 100644
+--- a/src/renderer/tabs/TabMediaCoordinator.js
++++ b/src/renderer/tabs/TabMediaCoordinator.js
+@@ -2,6 +2,7 @@ import {
+   ANDROID_MEDIA_SESSION_ACTIONS,
+   updateAndroidMediaSession,
+ } from '../helpers/androidMediaSession.js'
++import { syncWebAudioSession } from '../helpers/player/webAudioPlayback.js'
+ import { shallowReactive } from 'vue'
+ import { keepTabLoaded } from './TabResidency.js'
+ 
+@@ -154,6 +155,9 @@ function applyOwner(playbackStartedTabId = null) {
+   ownerTabId = chooseOwner()
+   const owner = mediaByTabId.get(ownerTabId)
+   const actionHandlers = getActionHandlers(owner)
++  if (!process.env.IS_CAPACITOR && !process.env.IS_ELECTRON) {
++    syncWebAudioSession(globalThis.navigator, owner?.playbackState)
++  }
+ 
+   if ('mediaSession' in navigator) {
+     navigator.mediaSession.playbackState = owner?.playbackState ?? 'none'
 diff --git a/src/renderer/views/About/About.vue b/src/renderer/views/About/About.vue
 index eb288a3..8b63dac 100644
 --- a/src/renderer/views/About/About.vue
@@ -5250,6 +5390,123 @@ index eb288a3..8b63dac 100644
            license: { label: t('About.AGPLv3'), href: 'https://www.gnu.org/licenses/agpl-3.0.en.html' },
          },
        ],
+diff --git a/src/renderer/views/Watch/Watch.js b/src/renderer/views/Watch/Watch.js
+index fc1bc24..8e1d6ca 100644
+--- a/src/renderer/views/Watch/Watch.js
++++ b/src/renderer/views/Watch/Watch.js
+@@ -142,6 +142,7 @@ import {
+   mapInvidiousLegacyFormat,
+   youtubeImageUrlToInvidious
+ } from '../../helpers/api/invidious'
++import { selectWebAudioSource } from '../../helpers/player/webAudioPlayback'
+ import { sponsorBlockSkipSegments } from '../../helpers/sponsorblock'
+ import { getVideoDislikes } from '../../helpers/returnyoutubedislike'
+ import {
+@@ -550,6 +551,8 @@ export default defineComponent({
+       videoAnnotations: [],
+       /** @type {string|null} */
+       manifestSrc: null,
++      webAudioSource: null,
++      webAudioPlaylistId: null,
+       /** @type {(MANIFEST_TYPE_DASH|MANIFEST_TYPE_HLS|MANIFEST_TYPE_SABR)} */
+       manifestMimeType: MANIFEST_TYPE_DASH,
+       /** @type {SabrData | null} */
+@@ -1400,6 +1403,20 @@ export default defineComponent({
+           return 'dash'
+       }
+     },
++    activeWebAudioSource: function () {
++      const source = this.webAudioSource
++      return this.activeFormat === 'audio' && !this.localFilePlayback &&
++        this.activePlaybackEngine === 'built-in' && this.manifestMimeType === MANIFEST_TYPE_DASH &&
++        source?.manifestSrc === this.manifestSrc
++        ? source
++        : null
++    },
++    playerManifestSrc: function () {
++      return this.activeWebAudioSource?.url ?? this.manifestSrc
++    },
++    playerManifestMimeType: function () {
++      return this.activeWebAudioSource?.mimeType ?? this.manifestMimeType
++    },
+     dashFormatAvailable: function () {
+       return this.manifestSrc !== null
+     },
+@@ -2978,7 +2995,10 @@ export default defineComponent({
+      */
+     applyBackgroundStart() {
+       const backgroundStart = this.watchNavigation?.takeBackgroundStart?.(this.tabRoute.fullPath) === true
+-      const format = backgroundStart || this.watchNavigation?.audioOnlySession?.value === true
++      const playlistId = this.tabRoute.query?.playlistId
++      const keepWebPlaylistAudio = !!playlistId && this.webAudioPlaylistId === playlistId
++      if (!keepWebPlaylistAudio) this.webAudioPlaylistId = null
++      const format = backgroundStart || keepWebPlaylistAudio || this.watchNavigation?.audioOnlySession?.value === true
+         ? 'audio'
+         : this.defaultVideoFormat
+       // A video that starts in the background also plays audio until the app is visible.
+@@ -3309,6 +3329,7 @@ export default defineComponent({
+       this.videoStoryboardSrc = ''
+       this.videoAnnotations = []
+       this.manifestSrc = null
++      this.webAudioSource = null
+       this.manifestMimeType = MANIFEST_TYPE_DASH
+       this.sabrData = null
+       this.activePlaybackEngine = 'built-in'
+@@ -5345,6 +5366,12 @@ export default defineComponent({
+                 if (!this.isCurrentVideoLoad(loadGeneration, videoId)) { return }
+                 this.manifestSrc = manifestSrc
+                 this.manifestMimeType = MANIFEST_TYPE_DASH
++                if (!process.env.IS_CAPACITOR && !process.env.IS_ELECTRON && !isYattee) {
++                  const media = document.createElement('audio')
++                  const source = selectWebAudioSource(result.adaptiveFormats, this.currentInvidiousInstanceUrl,
++                    getProxyUrl, mimeType => media.canPlayType(mimeType))
++                  this.webAudioSource = source ? { ...source, manifestSrc } : null
++                }
+               }
+             }
+           }
+@@ -6588,6 +6615,11 @@ export default defineComponent({
+     handleFormatChange: function (format) {
+       // Supersedes a legacy selection that is still loading, also when the format stays
+       this.formatSelectionGeneration++
++      if (!process.env.IS_CAPACITOR && !process.env.IS_ELECTRON) {
++        this.webAudioPlaylistId = format === 'audio' && this.audioFormatAvailable
++          ? this.tabRoute.query?.playlistId ?? null
++          : null
++      }
+       switch (format) {
+         case 'dash':
+           this.enableDashFormat()
+@@ -7240,6 +7272,14 @@ export default defineComponent({
+      * @param {import('shaka-player/dist/shaka-player.ui').default.util.Error} error
+      */
+     handlePlayerError: async function (error) {
++      // The native AAC path is optional. Retry once with the original DASH
++      // audio stream, preserving the existing player's position and pause state.
++      if (this.activeWebAudioSource && this.preparingVideoLoadGeneration === null) {
++        this.webAudioSource = null
++        this.$refs.player?.prepareRecoverySourceSwitch()
++        this.playbackSourceKey++
++        return
++      }
+       // the error is logged to the console inside the player so we don't have to do it here
+       await this.recoverFromPlayerError(error)
+     },
+diff --git a/src/renderer/views/Watch/Watch.vue b/src/renderer/views/Watch/Watch.vue
+index 66c151a..27f3492 100644
+--- a/src/renderer/views/Watch/Watch.vue
++++ b/src/renderer/views/Watch/Watch.vue
+@@ -164,8 +164,8 @@
+               v-if="playerReady && (!isUpcoming || playabilityStatus === 'OK') && !errorMessage"
+               :key="customShortsPlayerActive ? `short:${videoId}:${shortsPlayerReloads[videoId] ?? 0}` : `watch:${playerLoadGeneration}`"
+               ref="player"
+-              :manifest-src="manifestSrc"
+-              :manifest-mime-type="manifestMimeType"
++              :manifest-src="playerManifestSrc"
++              :manifest-mime-type="playerManifestMimeType"
+               :playback-engine="activePlaybackEngine"
+               :sabr-data="sabrData"
+               :legacy-formats="legacyFormats"
 diff --git a/static/locales/ai/id.yaml b/static/locales/ai/id.yaml
 index ebb0624..2ac3912 100644
 --- a/static/locales/ai/id.yaml
@@ -6300,6 +6557,70 @@ index 0000000..d7315b9
 +  }
 +  assert.equal(writes.length, 1)
 +  assert.equal(await writes[0][1].text(), 'valid')
++})
+diff --git a/tests/unit/web-audio-playback.test.mjs b/tests/unit/web-audio-playback.test.mjs
+new file mode 100644
+index 0000000..ea9e5ca
+--- /dev/null
++++ b/tests/unit/web-audio-playback.test.mjs
+@@ -0,0 +1,58 @@
++import assert from 'node:assert/strict'
++import test from 'node:test'
++import { selectWebAudioSource, syncWebAudioSession } from '../../src/renderer/helpers/player/webAudioPlayback.js'
++
++const instance = 'https://video.example.test'
++const aac = (url, bitrate = 128000, extra = {}) => ({
++  type: 'audio/mp4; codecs="mp4a.40.2"',
++  url,
++  bitrate,
++  ...extra
++})
++const proxy = url => url.replace('https://sample.googlevideo.com', instance)
++const canPlay = () => 'probably'
++
++test('web audio selects the highest bitrate supported AAC stream through the existing instance', () => {
++  const stream = selectWebAudioSource([
++    aac('https://sample.googlevideo.com/videoplayback?itag=139', 48000),
++    aac('https://sample.googlevideo.com/videoplayback?itag=140'),
++    { type: 'audio/webm; codecs="opus"', url: instance + '/other', bitrate: 256000 },
++    { type: 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"', url: instance + '/video' }
++  ], instance, proxy, canPlay)
++  assert.deepEqual(stream, { url: instance + '/videoplayback?itag=140', mimeType: 'audio/mp4' })
++})
++
++test('unplayable, invalid, unrelated or unproxied streams keep the original DASH path', () => {
++  const stream = aac('https://sample.googlevideo.com/videoplayback')
++  assert.equal(selectWebAudioSource([stream], instance, proxy, () => ''), null)
++  assert.equal(selectWebAudioSource([stream], instance, url => url, canPlay), null)
++  assert.equal(selectWebAudioSource([
++    aac('https://sample.googlevideo.com.evil.test/videoplayback'),
++    aac('http://sample.googlevideo.com/videoplayback'),
++    aac('https://user:password@sample.googlevideo.com/videoplayback'),
++    aac('invalid'),
++  ], instance, () => instance + '/unexpected', canPlay), null)
++})
++
++test('different languages keep the full manifest rather than silently selecting the wrong language', () => {
++  assert.equal(selectWebAudioSource([
++    aac(instance + '/audio-en', 128000, { audioTrackId: 'en' }),
++    aac(instance + '/audio-id', 128000, { audioTrackId: 'id' }),
++  ], instance, proxy, canPlay), null)
++  assert.equal(selectWebAudioSource([
++    aac(instance + '/audio-en?xtags=lang%3Den%3Aacont%3Doriginal'),
++    aac(instance + '/audio-id?xtags=lang%3Did%3Aacont%3Ddubbed'),
++  ], instance, proxy, canPlay), null)
++})
++
++test('web audio focus follows actual media playback and supports browsers without Audio Session', () => {
++  const navigator = { audioSession: { type: 'auto' } }
++  syncWebAudioSession(navigator, 'playing')
++  assert.equal(navigator.audioSession.type, 'playback')
++  syncWebAudioSession(navigator, 'paused')
++  assert.equal(navigator.audioSession.type, 'playback')
++  syncWebAudioSession(navigator, 'none')
++  assert.equal(navigator.audioSession.type, 'auto')
++  assert.doesNotThrow(() => syncWebAudioSession({}, 'playing'))
++  assert.doesNotThrow(() => syncWebAudioSession({ audioSession: Object.freeze({ type: 'auto' }) }, 'playing'))
 +})
 diff --git a/vercel.json b/vercel.json
 new file mode 100644
