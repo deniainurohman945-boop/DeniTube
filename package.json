@@ -1,0 +1,9 @@
+{
+  "name": "denitube-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DeniTube PWA, an independently branded OpenTubeX build",
+  "license": "AGPL-3.0-or-later",
+  "engines": { "node": "24.x" },
+  "scripts": { "build": "bash build.sh" }
+}
