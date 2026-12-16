@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index 56433868538629ad8e4ddb9265cea2ea949255be..fa03f64cdd9b2e0b60aa146562899fd5d0c1032a 100644
+index 5643386..fa03f64 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,3 +1,11 @@
@@ -16,7 +16,7 @@ index 56433868538629ad8e4ddb9265cea2ea949255be..fa03f64cdd9b2e0b60aa146562899fd5
  </p>
 diff --git a/_icons/denitube-app.svg b/_icons/denitube-app.svg
 new file mode 100644
-index 0000000000000000000000000000000000000000..f7735c500bb99067f2fce04c6fa7f4279a0febb9
+index 0000000..f7735c5
 --- /dev/null
 +++ b/_icons/denitube-app.svg
 @@ -0,0 +1,5 @@
@@ -27,14 +27,14 @@ index 0000000000000000000000000000000000000000..f7735c500bb99067f2fce04c6fa7f427
 +</svg>
 diff --git a/_icons/denitube-mark.svg b/_icons/denitube-mark.svg
 new file mode 100644
-index 0000000000000000000000000000000000000000..d285b9c38038386e7abc138f508eb6e19423328a
+index 0000000..d285b9c
 --- /dev/null
 +++ b/_icons/denitube-mark.svg
 @@ -0,0 +1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M14 10H30C45.5 10 55 18.6 55 32S45.5 54 30 54H14Q10 54 10 50V14Q10 10 14 10Z M23 21V43Q23 45 25 43.8L42 33.9Q45 32 42 30.1L25 20.2Q23 19 23 21Z"/></svg>
 diff --git a/_icons/denitube-wordmark-font-license.txt b/_icons/denitube-wordmark-font-license.txt
 new file mode 100644
-index 0000000000000000000000000000000000000000..d1fcfc8e8f2b035d70c60707b4550a7c17078743
+index 0000000..d1fcfc8
 --- /dev/null
 +++ b/_icons/denitube-wordmark-font-license.txt
 @@ -0,0 +1,78 @@
@@ -118,14 +118,14 @@ index 0000000000000000000000000000000000000000..d1fcfc8e8f2b035d70c60707b4550a7c
 + /usr/share/common-licenses/GPL-2'.
 diff --git a/_icons/denitube-wordmark.svg b/_icons/denitube-wordmark.svg
 new file mode 100644
-index 0000000000000000000000000000000000000000..da0a73675d4239ff7793de9f9727aa6f4b7c325d
+index 0000000..da0a736
 --- /dev/null
 +++ b/_icons/denitube-wordmark.svg
 @@ -0,0 +1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><path fill="currentColor" transform="translate(2 28) scale(0.00899635 -0.00899635)" d="M573 1202V291H711Q947 291 1071.5 408.0Q1196 525 1196 748Q1196 970 1072.0 1086.0Q948 1202 711 1202ZM188 1493H594Q934 1493 1100.5 1444.5Q1267 1396 1386 1280Q1491 1179 1542.0 1047.0Q1593 915 1593 748Q1593 579 1542.0 446.5Q1491 314 1386 213Q1266 97 1098.0 48.5Q930 0 594 0H188ZM2954 563V461H2117Q2130 335 2208.0 272.0Q2286 209 2426 209Q2539 209 2657.5 242.5Q2776 276 2901 344V68Q2774 20 2647.0 -4.5Q2520 -29 2393 -29Q2089 -29 1920.5 125.5Q1752 280 1752 559Q1752 833 1917.5 990.0Q2083 1147 2373 1147Q2637 1147 2795.5 988.0Q2954 829 2954 563ZM2586 682Q2586 784 2526.5 846.5Q2467 909 2371 909Q2267 909 2202.0 850.5Q2137 792 2121 682ZM4315 682V0H3955V111V522Q3955 667 3948.5 722.0Q3942 777 3926 803Q3905 838 3869.0 857.5Q3833 877 3787 877Q3675 877 3611.0 790.5Q3547 704 3547 551V0H3189V1120H3547V956Q3628 1054 3719.0 1100.5Q3810 1147 3920 1147Q4114 1147 4214.5 1028.0Q4315 909 4315 682ZM4611 1120H4969V0H4611ZM4611 1556H4969V1264H4611ZM5115 1493H6491V1202H5996V0H5611V1202H5115ZM6626 436V1120H6986V1008Q6986 917 6985.0 779.5Q6984 642 6984 596Q6984 461 6991.0 401.5Q6998 342 7015 315Q7037 280 7072.5 261.0Q7108 242 7154 242Q7266 242 7330.0 328.0Q7394 414 7394 567V1120H7752V0H7394V162Q7313 64 7222.5 17.5Q7132 -29 7023 -29Q6829 -29 6727.5 90.0Q6626 209 6626 436ZM8656 231Q8771 231 8831.5 315.0Q8892 399 8892 559Q8892 719 8831.5 803.0Q8771 887 8656 887Q8541 887 8479.5 802.5Q8418 718 8418 559Q8418 400 8479.5 315.5Q8541 231 8656 231ZM8418 956Q8492 1054 8582.0 1100.5Q8672 1147 8789 1147Q8996 1147 9129.0 982.5Q9262 818 9262 559Q9262 300 9129.0 135.5Q8996 -29 8789 -29Q8672 -29 8582.0 17.5Q8492 64 8418 162V0H8060V1556H8418ZM10608 563V461H9771Q9784 335 9862.0 272.0Q9940 209 10080 209Q10193 209 10311.5 242.5Q10430 276 10555 344V68Q10428 20 10301.0 -4.5Q10174 -29 10047 -29Q9743 -29 9574.5 125.5Q9406 280 9406 559Q9406 833 9571.5 990.0Q9737 1147 10027 1147Q10291 1147 10449.5 988.0Q10608 829 10608 563ZM10240 682Q10240 784 10180.5 846.5Q10121 909 10025 909Q9921 909 9856.0 850.5Q9791 792 9775 682Z"/></svg>
 diff --git a/_scripts/build/pack-pwa.mjs b/_scripts/build/pack-pwa.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..70470399570630c24adec0164d1ce46e4dc15eac
+index 0000000..7047039
 --- /dev/null
 +++ b/_scripts/build/pack-pwa.mjs
 @@ -0,0 +1,55 @@
@@ -185,7 +185,7 @@ index 0000000000000000000000000000000000000000..70470399570630c24adec0164d1ce46e
 +writeFileSync(resolve(output, 'static/denitube-source.zip'), zipSync(archive, { level: 6 }))
 +console.log('DeniTube PWA is ready in dist/web, with corresponding source in static/denitube-source.zip.')
 diff --git a/_scripts/rspack/createRendererConfig.js b/_scripts/rspack/createRendererConfig.js
-index 5c2aee7f7fc7c4f774058611d91bbb7d8790abae..68383f89f35bd2019b1f07b9883cac9353d0fbc7 100644
+index 5c2aee7..68383f8 100644
 --- a/_scripts/rspack/createRendererConfig.js
 +++ b/_scripts/rspack/createRendererConfig.js
 @@ -198,6 +198,8 @@ module.exports = function createRendererConfig({
@@ -198,7 +198,7 @@ index 5c2aee7f7fc7c4f774058611d91bbb7d8790abae..68383f89f35bd2019b1f07b9883cac93
          'process.env.IS_ELECTRON_MAIN': false,
          'process.env.BUILD_COMMIT': JSON.stringify(getBuildCommit()),
 diff --git a/_scripts/rspack/web.config.js b/_scripts/rspack/web.config.js
-index a0065249edcd5a11c0822304603be1798fcb5d4e..df89b00cfddba61194eeb3f0e3ad6fee1b20305e 100644
+index a006524..df89b00 100644
 --- a/_scripts/rspack/web.config.js
 +++ b/_scripts/rspack/web.config.js
 @@ -32,6 +32,8 @@ const config = createRendererConfig({
@@ -221,7 +221,7 @@ index a0065249edcd5a11c0822304603be1798fcb5d4e..df89b00cfddba61194eeb3f0e3ad6fee
          ]),
 diff --git a/denitube-source-files.txt b/denitube-source-files.txt
 new file mode 100644
-index 0000000000000000000000000000000000000000..966715390e47cefc35c39c0c02525658e5202fee
+index 0000000..9667153
 --- /dev/null
 +++ b/denitube-source-files.txt
 @@ -0,0 +1,4497 @@
@@ -4723,7 +4723,7 @@ index 0000000000000000000000000000000000000000..966715390e47cefc35c39c0c02525658
 +tvos/OpenTubeXTests/NativeHostTests.swift
 +vercel.json
 diff --git a/package.json b/package.json
-index 22a094320085046277ac769171d30395be524a95..4162926416460bcd654cdf3abe5846466f186fba 100644
+index 22a0943..4162926 100644
 --- a/package.json
 +++ b/package.json
 @@ -51,6 +51,7 @@
@@ -4735,7 +4735,7 @@ index 22a094320085046277ac769171d30395be524a95..4162926416460bcd654cdf3abe584646
      "pack:capacitor": "node _scripts/rspack/production.mjs build --mode=production --config _scripts/rspack/capacitor.config.js",
      "pack:ios": "node _scripts/rspack/production.mjs build --mode=production --config _scripts/rspack/ios.config.js",
 diff --git a/src/index.ejs b/src/index.ejs
-index 32949eeae82408cc2b41422d1643a138f63bc20d..0e3eca43ad4d7f13c535977bab700cbd14d46101 100644
+index 32949ee..0e3eca4 100644
 --- a/src/index.ejs
 +++ b/src/index.ejs
 @@ -30,6 +30,11 @@
@@ -4760,7 +4760,7 @@ index 32949eeae82408cc2b41422d1643a138f63bc20d..0e3eca43ad4d7f13c535977bab700cbd
      <style><%= startupSplash.styles %></style>
      <!-- Before the injected stylesheet, which a later script would wait for -->
 diff --git a/src/renderer/App.vue b/src/renderer/App.vue
-index ceeef229dc624c3165f16dcd547f437eaf812698..2ff35eac8382b79a44add155ce68a871d0dd0aca 100644
+index ceeef22..2ff35ea 100644
 --- a/src/renderer/App.vue
 +++ b/src/renderer/App.vue
 @@ -2830,7 +2830,8 @@ const appTitle = computed(() => {
@@ -4773,8 +4773,117 @@ index ceeef229dc624c3165f16dcd547f437eaf812698..2ff35eac8382b79a44add155ce68a871
  }
  
  watch(appTitle, publishAppTitle)
+diff --git a/src/renderer/components/CommentSection/CommentSection.vue b/src/renderer/components/CommentSection/CommentSection.vue
+index ddce838..710db95 100644
+--- a/src/renderer/components/CommentSection/CommentSection.vue
++++ b/src/renderer/components/CommentSection/CommentSection.vue
+@@ -241,6 +241,13 @@
+       >
+         {{ $t('Comments.YouTube refused comments') }}
+       </p>
++      <p
++        v-if="invidiousCommentMetadataError && canPerformInitialCommentLoading"
++        class="commentsRefused"
++        role="status"
++      >
++        {{ $t('Comments.YouTube did not return comments') }}
++      </p>
+       <FtButton
+         v-if="canPerformInitialCommentLoading"
+         class="getCommentsTitle"
+@@ -349,8 +356,15 @@
+         compact
+         :tab-loading-indicator="false"
+       />
++      <p
++        v-if="invidiousCommentMetadataError && moreCommentsLoadFailed"
++        class="commentsRefused"
++        role="status"
++      >
++        {{ $t('Comments.YouTube did not return comments') }}
++      </p>
+       <FtButton
+-        v-else-if="shouldShowManualLoadMoreComments"
++        v-if="shouldShowManualLoadMoreComments && !shouldShowAutoLoadMoreCommentsSpinner"
+         class="getMoreComments"
+         type="button"
+         variant="tonal"
+@@ -447,6 +461,7 @@ import {
+   invidiousGetCommentReplies,
+   invidiousGetComments
+ } from '../../helpers/api/invidious'
++import { isInvidiousBrowseEndpointError } from '../../helpers/api/invidiousErrors'
+ 
+ const phonePanelHeader = inject('phonePanelHeader', null)
+ // Only the fullscreen dock and the phone sheet scroll the comments themselves.
+@@ -1618,6 +1633,7 @@ const moreCommentsLoadFailed = ref(false)
+ // YouTube kept refusing the first page from this IP address. Explained in
+ // place of a toast, above the button that tries again.
+ const commentsRefused = ref(false)
++const invidiousCommentMetadataError = ref(false)
+ 
+ /**
+  * Shows why loading comments from the local API failed.
+@@ -1645,6 +1661,7 @@ watch(() => props.commentsDisabled, (disabled) => {
+   automaticInitialLoadFailed = false
+   moreCommentsLoadFailed.value = false
+   commentsRefused.value = false
++  invidiousCommentMetadataError.value = false
+   isLoading.value = false
+   isLoadingMoreComments.value = false
+   loadingReplyIds.clear()
+@@ -1664,6 +1681,7 @@ watch(() => props.highlightedCommentId, (commentId, previousCommentId) => {
+     automaticInitialLoadFailed = false
+     moreCommentsLoadFailed.value = false
+     commentsRefused.value = false
++    invidiousCommentMetadataError.value = false
+     isLoading.value = false
+     isLoadingMoreComments.value = false
+     loadingReplyIds.clear()
+@@ -2084,6 +2102,7 @@ async function getCommentData() {
+   isLoading.value = true
+   areCommentsDisabled.value = false
+   commentsRefused.value = false
++  invidiousCommentMetadataError.value = false
+ 
+   const useInvidious = !process.env.SUPPORTS_LOCAL_API || usesInvidiousApi(backendPreference.value)
+ 
+@@ -2700,6 +2719,7 @@ async function getCommentRepliesLocal(index, commentId = null) {
+ async function getCommentDataInvidious() {
+   const generation = commentListGeneration
+   const more = nextPageToken.value != null
++  invidiousCommentMetadataError.value = false
+ 
+   try {
+     let { response, commentData: comments } = await invidiousGetComments({
+@@ -2737,7 +2757,11 @@ async function getCommentDataInvidious() {
+ 
+     if (more) {
+       console.error(err)
+-      showApiErrorToast(getInvidiousApiErrorMessage(backendPreference.value), err)
++      if (isInvidiousBrowseEndpointError(err)) {
++        invidiousCommentMetadataError.value = true
++      } else {
++        showApiErrorToast(getInvidiousApiErrorMessage(backendPreference.value), err)
++      }
+       // Another backend can only start at the first page, so keep the loaded comments.
+       moreCommentsLoadFailed.value = true
+       return
+@@ -2760,6 +2784,12 @@ async function getCommentDataInvidious() {
+     // endregion No comment detection
+ 
+     console.error(err)
++    if (isInvidiousBrowseEndpointError(err) &&
++        !(process.env.SUPPORTS_LOCAL_API && backendFallback.value && usesInvidiousApi(backendPreference.value))) {
++      invidiousCommentMetadataError.value = true
++      isLoading.value = false
++      return
++    }
+     const errorMessage = getInvidiousApiErrorMessage(backendPreference.value)
+     showApiErrorToast(errorMessage, err)
+ 
 diff --git a/src/renderer/components/FtLogoFull/FtLogoFull.vue b/src/renderer/components/FtLogoFull/FtLogoFull.vue
-index 714209f95c7ebeb9d19fc207c9e82bc27f54cb61..53b2a3b87487640fcaf721266c286131603d2aa9 100644
+index 714209f..53b2a3b 100644
 --- a/src/renderer/components/FtLogoFull/FtLogoFull.vue
 +++ b/src/renderer/components/FtLogoFull/FtLogoFull.vue
 @@ -1,5 +1,28 @@
@@ -4817,7 +4926,7 @@ index 714209f95c7ebeb9d19fc207c9e82bc27f54cb61..53b2a3b87487640fcaf721266c286131
    // Crops the viewBox to the mark, without the name.
    iconOnly: {
 diff --git a/src/renderer/components/FtTutorialOverlay/FtTutorialOverlay.vue b/src/renderer/components/FtTutorialOverlay/FtTutorialOverlay.vue
-index eecfdc36c13b155801ee3bbc2572ba097b1829d5..afe21902448e1bc886fc0a0bfdb4f257ec4cc251 100644
+index eecfdc3..afe2190 100644
 --- a/src/renderer/components/FtTutorialOverlay/FtTutorialOverlay.vue
 +++ b/src/renderer/components/FtTutorialOverlay/FtTutorialOverlay.vue
 @@ -384,11 +384,15 @@ const PLATFORM_IDS = PLATFORM_METADATA.map(platform => platform.id)
@@ -4856,7 +4965,7 @@ index eecfdc36c13b155801ee3bbc2572ba097b1829d5..afe21902448e1bc886fc0a0bfdb4f257
    },
    {
 diff --git a/src/renderer/components/TopNav/TopNav.scss b/src/renderer/components/TopNav/TopNav.scss
-index ec920e331e8c6ddd00451ab138316116b22f3a4a..9d3436adcc9bfef755cf6aff83fad13a64b9f961 100644
+index ec920e3..9d3436a 100644
 --- a/src/renderer/components/TopNav/TopNav.scss
 +++ b/src/renderer/components/TopNav/TopNav.scss
 @@ -268,6 +268,30 @@
@@ -4903,7 +5012,7 @@ index ec920e331e8c6ddd00451ab138316116b22f3a4a..9d3436adcc9bfef755cf6aff83fad13a
 +  }
 +}
 diff --git a/src/renderer/components/TopNav/TopNav.vue b/src/renderer/components/TopNav/TopNav.vue
-index 8a832d8e145c94abaf1ce1131f8f605dc167da32..14e0411e3b121a5520c197977e61d84f1b44b45b 100644
+index 8a832d8..14e0411 100644
 --- a/src/renderer/components/TopNav/TopNav.vue
 +++ b/src/renderer/components/TopNav/TopNav.vue
 @@ -52,6 +52,8 @@
@@ -4923,8 +5032,176 @@ index 8a832d8e145c94abaf1ce1131f8f605dc167da32..14e0411e3b121a5520c197977e61d84f
  const landingPage = computed(() => '/' + store.getters.getLandingPage)
  
  const headerLogoTitle = computed(() => {
+diff --git a/src/renderer/components/WatchVideoPlaylist/WatchVideoPlaylist.vue b/src/renderer/components/WatchVideoPlaylist/WatchVideoPlaylist.vue
+index e8f4184..bb32ad7 100644
+--- a/src/renderer/components/WatchVideoPlaylist/WatchVideoPlaylist.vue
++++ b/src/renderer/components/WatchVideoPlaylist/WatchVideoPlaylist.vue
+@@ -6,6 +6,21 @@
+     <FtLoader
+       v-if="isLoading"
+     />
++    <FtStatusMessage
++      v-else-if="playlistLoadFailed"
++      tone="error"
++      role="status"
++      small
++      :icon="['fas', 'list']"
++      :message="t(&quot;User Playlists.SinglePlaylistView['This playlist could not be loaded.']&quot;)"
++    >
++      <FtButton
++        :label="t('User Playlists.SinglePlaylistView.Retry')"
++        :icon="['fas', 'arrows-rotate']"
++        variant="tonal"
++        @click="getPlaylistInformationInvidious"
++      />
++    </FtStatusMessage>
+     <template v-else>
+       <header
+         v-if="fullscreenOverlay"
+@@ -278,6 +293,23 @@
+             @sync="jumpToCurrentVideo"
+           />
+         </div>
++        <FtStatusMessage
++          v-if="playlistContinuationFailed && !playlistCollapsed"
++          tone="error"
++          role="status"
++          compact
++          small
++          :icon="['fas', 'list']"
++          :message="t(&quot;User Playlists.SinglePlaylistView['More videos could not be loaded.']&quot;)"
++        >
++          <FtButton
++            :label="t('User Playlists.SinglePlaylistView.Retry')"
++            :icon="['fas', 'arrows-rotate']"
++            :disabled="isFetchingPlaylistContinuation"
++            variant="tonal"
++            @click="retryPlaylistContinuation"
++          />
++        </FtStatusMessage>
+         <FtPrompt
+           v-if="showRemoveWatchedVideosPrompt"
+           autosize
+@@ -307,6 +339,8 @@ import { useI18n } from 'vue-i18n'
+ import { useRouter } from 'vue-router'
+ 
+ import FtLoader from '../FtLoader/FtLoader.vue'
++import FtButton from '../FtButton/FtButton.vue'
++import FtStatusMessage from '../FtStatusMessage/FtStatusMessage.vue'
+ import FtCard from '../ft-card/ft-card.vue'
+ import FtListVideoNumbered from '../FtListVideoNumbered/FtListVideoNumbered.vue'
+ import FtPrompt from '../FtPrompt/FtPrompt.vue'
+@@ -327,6 +361,7 @@ import {
+ import { parseInRequestLanguage } from '../../helpers/youtube-text'
+ import { invidiousGetPlaylistInfo } from '../../helpers/api/invidious'
+ import { hasMoreInvidiousPlaylistPages, mergeInvidiousPlaylistVideos } from '../../helpers/api/invidious-playlists'
++import { isInvidiousBrowseEndpointError } from '../../helpers/api/invidiousErrors'
+ import { navigationDownloadId } from '../../helpers/downloadPlayback'
+ import { isHistoryEntryWatched } from '../../helpers/history'
+ import { isExternalMediaHistoryId, savedVideoRoute } from '../../helpers/externalMediaHistory'
+@@ -405,6 +440,7 @@ const playlistCacheTabId = tabId ?? 'web'
+ const needsInitialCenter = ref(false)
+ 
+ const isLoading = ref(false)
++const playlistLoadFailed = ref(false)
+ const isFetchingPlaylistContinuation = ref(false)
+ // Later pages exist that have not loaded, including after a failed request.
+ const hasUnloadedPlaylistVideos = ref(false)
+@@ -824,6 +860,7 @@ if (isTabPresented != null) {
+ 
+ watch(() => props.playlistId, () => {
+   playlistLoadGeneration += 1
++  playlistLoadFailed.value = false
+   isFetchingPlaylistContinuation.value = false
+   setPlaylistPageLoader(null)
+   playlistPanelNearEnd.value = false
+@@ -1336,12 +1373,21 @@ async function continueLoadingPlaylistPages() {
+     appendPlaylistVideos([], false)
+     playlistContinuationFailed.value = true
+     console.error(err)
+-    showApiErrorToast(loader.errorMessage, err)
++    // A broken optional playlist request must not put a raw server error over
++    // media that is already playing. The panel has its own retry action.
++    if (!isInvidiousBrowseEndpointError(err)) showApiErrorToast(loader.errorMessage, err)
+   } finally {
+     if (loader.generation === playlistLoadGeneration) isFetchingPlaylistContinuation.value = false
+   }
+ }
+ 
++function retryPlaylistContinuation() {
++  if (!playlistContinuationFailed.value || isFetchingPlaylistContinuation.value) return
++  playlistContinuationFailed.value = false
++  playlistPanelNearEnd.value = true
++  return continueLoadingPlaylistPages()
++}
++
+ /**
+  * @param {import('youtubei.js').YT.Playlist | null} playlist the last loaded page
+  * @param {string} [cachedContinuation] the next page of a playlist the Playlist page loaded
+@@ -1367,7 +1413,9 @@ function localPlaylistPageLoader(playlist, cachedContinuation, offset = 0) {
+  */
+ function invidiousPlaylistPageLoader(playlistId, loaded, { videoCount, pageNumber }) {
+   return async () => {
+-    const page = await invidiousGetPlaylistInfo(playlistId, ++pageNumber)
++    // A retry must load the failed page, not silently skip to the next one.
++    const page = await invidiousGetPlaylistInfo(playlistId, pageNumber + 1)
++    pageNumber++
+     const merged = mergeInvidiousPlaylistVideos(loaded, page.videos)
+     const videos = filterVisiblePlaylistVideos(merged.slice(loaded.length))
+     loaded = merged
+@@ -1495,6 +1543,7 @@ async function getPlaylistInformationInvidious() {
+   const playlistId = props.playlistId
+   const generation = playlistLoadGeneration
+   isLoading.value = true
++  playlistLoadFailed.value = false
+ 
+   try {
+     const result = await invidiousGetPlaylistInfo(playlistId)
+@@ -1524,12 +1573,18 @@ async function getPlaylistInformationInvidious() {
+   } catch (err) {
+     if (generation !== playlistLoadGeneration) return
+     console.error(err)
+-    const errorMessage = getInvidiousApiErrorMessage(backendPreference.value)
+-    showApiErrorToast(errorMessage, err)
+     if (process.env.SUPPORTS_LOCAL_API && usesInvidiousApi(backendPreference.value) && backendFallback.value) {
++      showApiErrorToast(getInvidiousApiErrorMessage(backendPreference.value), err)
+       showInvidiousFallbackToast(backendPreference.value)
+       getPlaylistInformationLocal()
+     } else {
++      // The selected video has its own metadata/stream request.
++      if (!isInvidiousBrowseEndpointError(err)) showApiErrorToast(getInvidiousApiErrorMessage(backendPreference.value), err)
++      playlistLoadFailed.value = true
++      setPlaylistPageLoader(null)
++      playlistItems.value = []
++      randomizedPlaylistItems.value = []
++      playlistTotalVideoCount.value = 0
+       isLoading.value = false
+     }
+     return
+diff --git a/src/renderer/helpers/api/invidiousErrors.js b/src/renderer/helpers/api/invidiousErrors.js
+index 0f5fa93..3536457 100644
+--- a/src/renderer/helpers/api/invidiousErrors.js
++++ b/src/renderer/helpers/api/invidiousErrors.js
+@@ -1,6 +1,17 @@
+ // @ts-check
+ import { classifyRequestFailure } from './requestDiagnostics.js'
+ 
++/**
++ * Invidious can fail to extract playlist or mix metadata independently of
++ * media playback when YouTube omits a navigation field.
++ * @param {unknown} error
++ */
++export function isInvidiousBrowseEndpointError(error) {
++  return error != null && typeof error === 'object' &&
++    typeof /** @type {{ message?: unknown }} */ (error).message === 'string' &&
++    /^Missing hash key:\s*["']browseEndpoint["'](?:\s*\(KeyError\))?$/.test(/** @type {{ message: string }} */ (error).message.trim())
++}
++
+ /**
+  * Returns true when `fetch` rejected with a browser transport/CORS TypeError
+  * (such as "Failed to fetch", "NetworkError when attempting to fetch resource.",
 diff --git a/src/renderer/startup/register-service-worker.js b/src/renderer/startup/register-service-worker.js
-index fec894c72dbdb2278447bac9f0435be0ee132a56..30e422e8c1123ce0ec697e22fad8f9427fe8b86e 100644
+index fec894c..30e422e 100644
 --- a/src/renderer/startup/register-service-worker.js
 +++ b/src/renderer/startup/register-service-worker.js
 @@ -4,6 +4,6 @@ if ('serviceWorker' in navigator) {
@@ -4936,7 +5213,7 @@ index fec894c72dbdb2278447bac9f0435be0ee132a56..30e422e8c1123ce0ec697e22fad8f942
      .catch(error => console.warn('Service worker registration failed:', error))
  }
 diff --git a/src/renderer/views/About/About.vue b/src/renderer/views/About/About.vue
-index eb288a30465599ec4d9c05d53ba86ce03e34246b..8b63dac248cc0f86827d53451c89e30da8332c3f 100644
+index eb288a3..8b63dac 100644
 --- a/src/renderer/views/About/About.vue
 +++ b/src/renderer/views/About/About.vue
 @@ -5,6 +5,12 @@
@@ -4973,8 +5250,53 @@ index eb288a30465599ec4d9c05d53ba86ce03e34246b..8b63dac248cc0f86827d53451c89e30d
            license: { label: t('About.AGPLv3'), href: 'https://www.gnu.org/licenses/agpl-3.0.en.html' },
          },
        ],
+diff --git a/static/locales/ai/id.yaml b/static/locales/ai/id.yaml
+index ebb0624..2ac3912 100644
+--- a/static/locales/ai/id.yaml
++++ b/static/locales/ai/id.yaml
+@@ -392,10 +392,6 @@ User Playlists:
+   Custom Emoji: Emoji khusus
+   Choose Image: Pilih gambar
+   Use Bookmark Icon: Gunakan ikon markah
+-  SinglePlaylistView:
+-    Retry: Coba Lagi
+-    This playlist could not be loaded.: Daftar putar ini tidak dapat dimuat.
+-    More videos could not be loaded.: Video lainnya tidak dapat dimuat.
+   Playlist Thumbnail: "Gambar mini playlist"
+   YouTube Invalid Characters: "YouTube tidak mengizinkan {characters} dalam nama dan deskripsi playlist."
+   Restore Default Thumbnail: "Pulihkan gambar mini bawaan"
+@@ -2873,7 +2869,6 @@ Comments:
+   Reload Comments: Muat Ulang Komentar
+   Reply Count: '{replyCount} balasan'
+   YouTube did not provide advertised replies: YouTube menunjukkan bahwa komentar ini memiliki balasan, tetapi tidak menyediakannya. Balasan mungkin telah dihapus atau disembunyikan, jadi tombol balasan dihilangkan.
+-  YouTube did not return comments: "YouTube tidak mengembalikan komentar apa pun. Coba lagi nanti."
+   YouTube refused comments: "YouTube menolak memuat komentar dari alamat IP Anda, seperti yang sering terjadi pada VPN, proksi, dan Tor. Coba lagi nanti, atau beralih ke VPN atau proksi lain."
+   Pinned by you: Disematkan oleh Anda
+   A reply is pinned: Balasan disematkan
+diff --git a/static/locales/id.yaml b/static/locales/id.yaml
+index 3affbfc..d07a8fc 100644
+--- a/static/locales/id.yaml
++++ b/static/locales/id.yaml
+@@ -142,6 +142,9 @@ User Playlists:
+   Move Video Down: Pindah Video Ke Bawah
+   Playlist Name: Nama Daftar Putar
+   SinglePlaylistView:
++    Retry: Coba lagi
++    This playlist could not be loaded.: Daftar putar tidak dapat dimuat.
++    More videos could not be loaded.: Video lainnya tidak dapat dimuat.
+     Toast:
+       Video has been removed: Video telah dihapus
+       There was a problem with removing this video: Ada masalah ketika menghapus video ini
+@@ -951,6 +954,7 @@ Share:
+ Mini Player: 'Pemutar Kecil'
+ Comments:
+   Comments: 'Komentar'
++  YouTube did not return comments: Komentar tidak dapat dimuat dari YouTube. Coba lagi nanti.
+   Click to View Comments: 'Klik untuk Melihat Komentar'
+   Hide Comments: 'Sembunyikan Komentar'
+   # Context: View 10 Replies, View 1 Reply
 diff --git a/static/manifest.json b/static/manifest.json
-index 51bc1741c4ca70d8c94bb3dce48316cc68cc97ad..952684b53aae87c779bb9980f733f0d75bc81fa2 100644
+index 51bc174..952684b 100644
 --- a/static/manifest.json
 +++ b/static/manifest.json
 @@ -1,15 +1,39 @@
@@ -5621,7 +5943,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/static/pwabuilder-sw.js b/static/pwabuilder-sw.js
-index 7094534d7bcc87d3b05c2162e9bd9eee44c3272c..a67cdf75248b148d051675ee138c4626cad3f010 100644
+index 7094534..a67cdf7 100644
 --- a/static/pwabuilder-sw.js
 +++ b/static/pwabuilder-sw.js
 @@ -6,15 +6,18 @@
@@ -5698,9 +6020,224 @@ index 7094534d7bcc87d3b05c2162e9bd9eee44c3272c..a67cdf75248b148d051675ee138c4626
      return caches.open(CACHE).then(function (cache) {
        return cache.put(request, response)
      })
+diff --git a/tests/unit/comment-pagination-requests.test.mjs b/tests/unit/comment-pagination-requests.test.mjs
+index 51591f1..a342260 100644
+--- a/tests/unit/comment-pagination-requests.test.mjs
++++ b/tests/unit/comment-pagination-requests.test.mjs
+@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
+ import { readFile } from 'node:fs/promises'
+ import test from 'node:test'
+ import vm from 'node:vm'
++import { isInvidiousBrowseEndpointError } from '../../src/renderer/helpers/api/invidiousErrors.js'
+ 
+ const component = await readFile(new URL('../../src/renderer/components/CommentSection/CommentSection.vue', import.meta.url), 'utf8')
+ 
+@@ -27,7 +28,7 @@ function deferred() {
+   return { promise, resolve, reject }
+ }
+ 
+-function createComments() {
++function createComments({ supportsLocalApi = true } = {}) {
+   const requests = []
+   const notices = []
+   const state = {
+@@ -36,6 +37,7 @@ function createComments() {
+     nextPageToken: { value: null },
+     moreCommentsLoadFailed: { value: false },
+     commentsRefused: { value: false },
++    invidiousCommentMetadataError: { value: false },
+     isLoading: { value: false },
+     isLoadingMoreComments: { value: false },
+     showComments: { value: false },
+@@ -67,13 +69,14 @@ function createComments() {
+     getCommentDataLocal: async () => notices.push('local fallback'),
+     getPostCommentsInvidious: async () => {},
+     usesInvidiousApi: backend => backend === 'invidious',
++    isInvidiousBrowseEndpointError,
+     getInvidiousApiErrorMessage: () => 'Invidious API Error',
+     showApiErrorToast: () => notices.push('error toast'),
+     showInvidiousFallbackToast: () => notices.push('fallback toast'),
+     showToast: () => {},
+     t: text => text,
+     console: { error: () => {} },
+-    process: { env: { SUPPORTS_LOCAL_API: true } }
++    process: { env: { SUPPORTS_LOCAL_API: supportsLocalApi } }
+   }
+   const api = vm.runInNewContext(`
+     let commentListGeneration = 0
+@@ -88,6 +91,22 @@ function createComments() {
+ 
+ const ids = comments => comments.value.map(comment => comment.id).join(',')
+ 
++test('a browseEndpoint metadata error keeps comments retryable without a playback toast on web', async () => {
++  const comments = createComments({ supportsLocalApi: false })
++  const initial = comments.getCommentData()
++  comments.requests[0].request.reject(new Error('Missing hash key: "browseEndpoint"'))
++  await initial
++  assert.equal(comments.state.invidiousCommentMetadataError.value, true)
++  assert.equal(comments.state.isLoading.value, false)
++  assert.equal(comments.state.areCommentsDisabled.value, false)
++  assert.deepEqual(comments.notices, [])
++  const retry = comments.getCommentData()
++  comments.requests[1].request.resolve(comments.page(['comment-1'], null))
++  await retry
++  assert.equal(comments.state.invidiousCommentMetadataError.value, false)
++  assert.equal(ids(comments.state.commentData), 'comment-1')
++})
++
+ test('a page of the previous sort order cannot join the new results', async () => {
+   const comments = createComments()
+   const initial = comments.getCommentData()
+diff --git a/tests/unit/invidious-errors.test.mjs b/tests/unit/invidious-errors.test.mjs
+index 43dbf85..f5ac95c 100644
+--- a/tests/unit/invidious-errors.test.mjs
++++ b/tests/unit/invidious-errors.test.mjs
+@@ -5,6 +5,7 @@ import {
+   createInvidiousHttpError,
+   formatApiFetchError,
+   isFetchTypeError,
++  isInvidiousBrowseEndpointError,
+ } from '../../src/renderer/helpers/api/invidiousErrors.js'
+ import { classifyRequestFailure } from '../../src/renderer/helpers/api/requestDiagnostics.js'
+ import {
+@@ -14,6 +15,14 @@ import {
+ 
+ const t = (key, params = {}) => `${key}:${JSON.stringify(params)}`
+ 
++test('recognizes the exact Invidious browseEndpoint extractor error', () => {
++  assert.equal(isInvidiousBrowseEndpointError(new Error('Missing hash key: "browseEndpoint"')), true)
++  assert.equal(isInvidiousBrowseEndpointError(new Error('Missing hash key: "browseEndpoint" (KeyError)')), true)
++  assert.equal(isInvidiousBrowseEndpointError(new Error('Missing hash key: "otherEndpoint"')), false)
++  assert.equal(isInvidiousBrowseEndpointError(new Error('Video unavailable')), false)
++  assert.equal(isInvidiousBrowseEndpointError(null), false)
++})
++
+ test('detects browser fetch TypeErrors across engines without matching unrelated errors', () => {
+   assert.equal(isFetchTypeError(new TypeError('Failed to fetch')), true)
+   assert.equal(isFetchTypeError(new TypeError('NetworkError when attempting to fetch resource.')), true)
+diff --git a/tests/unit/playlist-autoplay.test.mjs b/tests/unit/playlist-autoplay.test.mjs
+index 062a855..12ce8f4 100644
+--- a/tests/unit/playlist-autoplay.test.mjs
++++ b/tests/unit/playlist-autoplay.test.mjs
+@@ -4,6 +4,7 @@ import test from 'node:test'
+ import vm from 'node:vm'
+ import { computed, nextTick, reactive, ref, shallowRef, toRaw, triggerRef, watch as observe } from 'vue'
+ import { usesInvidiousApi } from '../../src/apiBackends.js'
++import { isInvidiousBrowseEndpointError } from '../../src/renderer/helpers/api/invidiousErrors.js'
+ import {
+   fillMissingPlaylistVideoDurations,
+   getSortedPlaylistItems,
+@@ -87,6 +88,7 @@ function harness({ laterPageError = null, backend = 'local' } = {}) {
+     process: { env: { SUPPORTS_LOCAL_API: true } },
+     backendPreference: ref(backend),
+     usesInvidiousApi,
++    isInvidiousBrowseEndpointError,
+     applyReversePlaylistState: videos => videos.slice(),
+     findIndexOfCurrentVideoInPlaylist: videos => videos.findIndex(item => item.videoId === props.videoId),
+     remotePlaylistItemIndex: () => null,
+diff --git a/tests/unit/playlist-invidious-load.test.mjs b/tests/unit/playlist-invidious-load.test.mjs
+index 115d460..ae603e4 100644
+--- a/tests/unit/playlist-invidious-load.test.mjs
++++ b/tests/unit/playlist-invidious-load.test.mjs
+@@ -5,6 +5,7 @@ import vm from 'node:vm'
+ import { computed, nextTick, ref, shallowRef, toRaw, triggerRef } from 'vue'
+ 
+ import { hasMoreInvidiousPlaylistPages, mergeInvidiousPlaylistVideos } from '../../src/renderer/helpers/api/invidious-playlists.js'
++import { isInvidiousBrowseEndpointError } from '../../src/renderer/helpers/api/invidiousErrors.js'
+ import {
+   fillMissingPlaylistVideoDurations,
+   getSortedPlaylistItems,
+@@ -39,6 +40,8 @@ function harness(pages, { needed = true } = {}) {
+     getPlaylistInfoRun: false,
+     playlistItems: shallowRef([]),
+     isLoading: ref(true),
++    playlistLoadFailed: ref(false),
++    playlistPanelNearEnd: ref(false),
+     isFetchingPlaylistContinuation: ref(false),
+     hasUnloadedPlaylistVideos,
+     playlistContinuationFailed,
+@@ -79,13 +82,15 @@ function harness(pages, { needed = true } = {}) {
+     findIndexOfCurrentVideoInPlaylist: () => 0,
+     shufflePlaylistItems() {},
+     getInvidiousApiErrorMessage: () => 'Invidious API Error',
++    isInvidiousBrowseEndpointError,
++    usesInvidiousApi: backend => backend === 'invidious',
+     showApiErrorToast: (_message, error) => errors.push(error),
+     console: { error() {} },
+     process: { env: { SUPPORTS_LOCAL_API: true } },
+   }
+   const loaders = vm.runInNewContext(`${extractSourceBetweenMarkers('function appendPlaylistVideos(', '\nasync function getPlaylistInformationLocal(')}
+ ${extractSourceBetweenMarkers('async function getPlaylistInformationInvidious() {', '\nfunction parseUserPlaylist(')}
+-;({ loadCachedPlaylistInformation, getPlaylistInformationInvidious })`, context)
++;({ loadCachedPlaylistInformation, getPlaylistInformationInvidious, retryPlaylistContinuation })`, context)
+   return { context, requests, errors, ...loaders }
+ }
+ 
+@@ -140,6 +145,41 @@ test('a failed later Invidious page keeps the videos already shown', async () =>
+   assert.equal(context.isFetchingPlaylistContinuation.value, false)
+ })
+ 
++test('a missing browseEndpoint keeps playback independent and makes the playlist retryable', async () => {
++  const { context, errors, getPlaylistInformationInvidious } = harness([range(0, 200)], { needed: false })
++  const request = context.invidiousGetPlaylistInfo
++  context.invidiousGetPlaylistInfo = async () => { throw new Error('Missing hash key: "browseEndpoint"') }
++  await getPlaylistInformationInvidious()
++  assert.deepEqual(errors, [], 'the raw parser error must not appear as a playback toast')
++  assert.equal(context.playlistLoadFailed.value, true)
++  assert.equal(context.isLoading.value, false)
++
++  context.invidiousGetPlaylistInfo = request
++  await getPlaylistInformationInvidious()
++  assert.equal(context.playlistLoadFailed.value, false)
++  assert.equal(context.playlistItems.value.length, 200)
++})
++
++test('retrying a failed Invidious playlist page retries the same page without discarding loaded songs', async () => {
++  const { context, requests, errors, getPlaylistInformationInvidious, retryPlaylistContinuation } = harness([])
++  let fail = true
++  context.invidiousGetPlaylistInfo = async (_id, page = 1) => {
++    requests.push(page)
++    if (page === 2 && fail) throw new Error('Missing hash key: "browseEndpoint"')
++    const videos = page === 1 ? range(0, 200) : range(100, 250)
++    return { title: 'Playlist', author: 'Channel', authorId: 'channel', videoCount: 250, videos, pageVideoCount: videos.length }
++  }
++  await getPlaylistInformationInvidious()
++  assert.equal(context.playlistContinuationFailed.value, true)
++  assert.equal(context.playlistItems.value.length, 200)
++  assert.deepEqual(errors, [])
++  fail = false
++  await retryPlaylistContinuation()
++  assert.deepEqual(requests, [1, 2, 2])
++  assert.equal(context.playlistItems.value.length, 250)
++  assert.equal(context.playlistContinuationFailed.value, false)
++})
++
+ test('a duration-sorted cached Invidious playlist merges later pages in sorted order', async () => {
+   const firstPage = [
+     { ...video(0), lengthSeconds: 100 },
+diff --git a/tests/unit/playlist-local-load.test.mjs b/tests/unit/playlist-local-load.test.mjs
+index a7d117d..077ca7c 100644
+--- a/tests/unit/playlist-local-load.test.mjs
++++ b/tests/unit/playlist-local-load.test.mjs
+@@ -14,6 +14,7 @@ import {
+   SORT_BY_VALUES,
+ } from '../../src/renderer/helpers/playlists.js'
+ import { parseInRequestLanguage } from '../../src/renderer/helpers/youtube-text.js'
++import { isInvidiousBrowseEndpointError } from '../../src/renderer/helpers/api/invidiousErrors.js'
+ 
+ const playlistSource = readFileSync(new URL('../../src/renderer/components/WatchVideoPlaylist/WatchVideoPlaylist.vue', import.meta.url), 'utf8')
+ 
+@@ -103,6 +104,7 @@ function harness({ random } = {}) {
+     },
+     getPlaylistInformationInvidious: () => { throw new Error('unexpected fallback') },
+     showApiErrorToast: (_message, error) => errors.push(error),
++    isInvidiousBrowseEndpointError,
+     showToast() {},
+     t: key => key,
+     console: { error: error => errors.push(error) },
 diff --git a/tests/unit/pwa-cache.test.mjs b/tests/unit/pwa-cache.test.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..d7315b920ef4d17e27f779790780f5b0b09e09e3
+index 0000000..d7315b9
 --- /dev/null
 +++ b/tests/unit/pwa-cache.test.mjs
 @@ -0,0 +1,60 @@
@@ -5766,7 +6303,7 @@ index 0000000000000000000000000000000000000000..d7315b920ef4d17e27f779790780f5b0
 +})
 diff --git a/vercel.json b/vercel.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..123b77e8ccc649f2672a5ab3dc7a56fc0d8b2a0c
+index 0000000..123b77e
 --- /dev/null
 +++ b/vercel.json
 @@ -0,0 +1,31 @@
